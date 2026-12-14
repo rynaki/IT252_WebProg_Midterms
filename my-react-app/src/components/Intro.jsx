@@ -1,4 +1,4 @@
-export default function Intro() {
+export default function Intro({ setCurrentPage }) {
   return (
     <section
       id="intro"
@@ -20,18 +20,18 @@ export default function Intro() {
         I love my dog and cats
       </p>
       <div className="flex flex-wrap gap-4 mt-8">
-        <a
-          href="#projects"
+        <button
+          onClick={() => setCurrentPage("projects")}
           className="px-6 py-3 rounded-full bg-[#5F7A61] text-[#FAF6EE] dark:bg-[#8FB397] dark:text-[#131715] font-semibold hover:bg-[#4E6650] dark:hover:bg-[#A3C4AA] transition-colors shadow-sm"
         >
           Explore Projects
-        </a>
-        <a
-          href="#contact"
+        </button>
+        <button
+          onClick={() => setCurrentPage("contact")}
           className="px-6 py-3 rounded-full border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] font-medium hover:bg-[#F3ECE0] dark:hover:bg-[#242E29] transition-colors"
         >
           Say Hello
-        </a>
+        </button>
       </div>
     </section>
   );
