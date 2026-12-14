@@ -1,191 +1,162 @@
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo } from "react";
 import { projects, galleryImages } from "../data/portfolioData";
 
 export default function Projects() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [activeProject, setActiveProject] = useState(null);
-  const galleryRef = useRef(null);
+
+  const categories = ["All", "Web Dev", "UI/UX"];
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === "All") return projects;
-    return projects.filter((p) => p.category === selectedCategory);
+    return projects.filter((project) => project.category === selectedCategory);
   }, [selectedCategory]);
 
-  const scrollGallery = (direction) => {
-    if (!galleryRef.current) return;
-    const scrollAmount = 340;
-    galleryRef.current.scrollBy({
-      left: direction === "left" ? -scrollAmount : scrollAmount,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <section
-      id="projects"
-      className="py-16 border-t border-[#E5DEC9] dark:border-[#26302B] space-y-20"
-    >
-      {/* 1. PROJECTS SHOWCASE */}
-      <div>
-        <h2 className="text-3xl font-bold text-[#2E2620] dark:text-[#F6F2EA]">
+    <section id="projects" className="py-16 md:py-20">
+      <div className="mb-8">
+        <h2 className="text-3xl font-extrabold tracking-tight">
           Projects Showcase
         </h2>
-        <p className="text-[#5C4F42] dark:text-[#B4C0B8] mt-2">
+        <p className="text-slate-600 dark:text-slate-400 mt-2">
           Filter by category or click a project to inspect full details.
         </p>
-
-        {/* Category Filter Buttons */}
-        <div className="flex flex-wrap gap-2 mt-6 mb-8">
-          {["All", "Web Dev", "UI/UX"].map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-1.5 rounded-full text-sm font-medium transition ${
-                selectedCategory === cat
-                  ? "bg-[#5F7A61] text-[#FAF6EE] dark:bg-[#8FB397] dark:text-[#131715]"
-                  : "bg-[#EFE8D8] text-[#4A3F35] dark:bg-[#1E2622] dark:text-[#C5D1C8] hover:opacity-85"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Mapped Project Cards */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {filteredProjects.map((project) => {
-            const { id, title, category, description, tech, github } = project;
-            return (
-              <div
-                key={id}
-                className="p-6 rounded-2xl border border-[#E5DEC9] dark:border-[#2A3630] bg-[#FFFDF9] dark:bg-[#1B221E] flex flex-col justify-between shadow-xs"
-              >
-                <div>
-                  <span className="text-xs font-semibold uppercase text-[#5F7A61] dark:text-[#E6C79C]">
-                    {category}
-                  </span>
-                  <h3 className="text-xl font-bold mt-1">{title}</h3>
-                  <p className="text-sm text-[#5C4F42] dark:text-[#B4C0B8] mt-2">
-                    {description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    {tech.map((item) => (
-                      <span
-                        key={item}
-                        className="text-xs px-2.5 py-1 rounded-full bg-[#F3ECE0] text-[#5C4F42] dark:bg-[#242E29] dark:text-[#C5D1C8] font-medium"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between mt-6 pt-4 border-t border-[#EFE8D8] dark:border-[#26302B]">
-                  <button
-                    onClick={() => setActiveProject(project)}
-                    className="text-sm font-semibold text-[#5F7A61] dark:text-[#A8CBB0] hover:underline"
-                  >
-                    View Details →
-                  </button>
-                  <a
-                    href={github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sm text-[#7A6B5D] hover:text-[#3B322C] dark:text-[#96A69B] dark:hover:text-[#F6F2EA]"
-                  >
-                    GitHub ↗
-                  </a>
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
-      {/* 2. SCROLLING GALLERY (IMAGES ONLY) */}
-      <div id="gallery" className="pt-12 border-t border-[#E5DEC9] dark:border-[#26302B]">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-[#2E2620] dark:text-[#F6F2EA]">
-            Gallery
-          </h2>
-          <div className="flex gap-2">
-            <button
-              onClick={() => scrollGallery("left")}
-              className="px-3.5 py-1.5 rounded-full border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] text-sm font-bold hover:bg-[#EFE8D8] dark:hover:bg-[#242E29]"
-              aria-label="Scroll left"
-            >
-              ←
-            </button>
-            <button
-              onClick={() => scrollGallery("right")}
-              className="px-3.5 py-1.5 rounded-full border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] text-sm font-bold hover:bg-[#EFE8D8] dark:hover:bg-[#242E29]"
-              aria-label="Scroll right"
-            >
-              →
-            </button>
-          </div>
+      {/* Category Filter Buttons */}
+      <div className="flex flex-wrap gap-2.5 mb-8">
+        {categories.map((category) => (
+          <button
+            key={category}
+            onClick={() => setSelectedCategory(category)}
+            className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+              selectedCategory === category
+                ? "bg-[#5F7A61] text-[#FAF6EE] dark:bg-[#8FB397] dark:text-[#131715]"
+                : "bg-[#EFE8D8] text-[#4A544B] dark:bg-[#1E2622] dark:text-[#B8C4BA] hover:bg-[#E4DBC6] dark:hover:bg-[#28332D]"
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
+      {/* Projects Grid */}
+      <div className="grid md:grid-cols-2 gap-6 mb-16">
+        {filteredProjects.map((project) => (
+          <article
+            key={project.id}
+            className="p-6 rounded-2xl border border-[#E2D9C5] dark:border-[#27322C] bg-[#FFFDF9] dark:bg-[#1A211D] flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow"
+          >
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5F7A61] dark:text-[#8FB397]">
+                {project.category}
+              </span>
+              <h3 className="text-xl font-bold mt-1">{project.title}</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                {project.tech.map((item) => (
+                  <span
+                    key={item}
+                    className="px-2.5 py-0.5 text-xs rounded-md bg-[#F3ECE0] text-[#4E5A50] dark:bg-[#232D28] dark:text-[#B5C4B8]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between mt-6 pt-4 border-t border-[#EFE8D8] dark:border-[#242E29]">
+              <button
+                onClick={() => setActiveProject(project)}
+                className="text-sm font-semibold text-[#4C6B50] dark:text-[#A8CBB0] hover:underline"
+              >
+                View Details →
+              </button>
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                >
+                  GitHub ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Horizontal Scroll Gallery (No Arrow Buttons) */}
+      <div>
+        <div className="mb-6">
+          <h3 className="text-2xl font-bold">Gallery</h3>
         </div>
 
-        <div
-          ref={galleryRef}
-          className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4"
-        >
-          {galleryImages.map(({ id, image }) => (
+        <div className="flex gap-4 overflow-x-auto pb-4 scroll-smooth">
+          {galleryImages.map((img) => (
             <div
-              key={id}
-              className="min-w-[280px] sm:min-w-[340px] snap-start rounded-2xl overflow-hidden border border-[#E5DEC9] dark:border-[#2A3630] shrink-0 shadow-xs"
+              key={img.id}
+              className="min-w-[260px] sm:min-w-[300px] h-48 rounded-2xl overflow-hidden border border-[#E2D9C5] dark:border-[#27322C] bg-[#142030] flex-shrink-0"
             >
               <img
-                src={image}
-                alt={`Gallery ${id}`}
-                className="w-full h-56 object-cover"
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover"
               />
             </div>
           ))}
         </div>
       </div>
 
-      {/* PROJECT DETAILS MODAL */}
+      {/* Project Details Modal */}
       {activeProject && (
         <div
-          className="fixed inset-0 bg-[#0D100E]/70 backdrop-blur-xs flex items-center justify-center p-4 z-50"
           onClick={() => setActiveProject(null)}
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
         >
           <div
-            className="bg-[#FAF6EE] dark:bg-[#1B221E] border border-[#E5DEC9] dark:border-[#324039] p-6 rounded-2xl max-w-md w-full shadow-xl"
             onClick={(e) => e.stopPropagation()}
+            className="max-w-lg w-full rounded-2xl p-6 bg-[#FFFDF9] dark:bg-[#1A211D] border border-[#E2D9C5] dark:border-[#2F3D36] shadow-xl"
           >
-            <span className="text-xs font-semibold uppercase text-[#5F7A61] dark:text-[#E6C79C]">
-              {activeProject.category}
-            </span>
-            <h3 className="text-2xl font-bold mt-1">{activeProject.title}</h3>
-            <p className="mt-3 text-sm text-[#5C4F42] dark:text-[#C5D1C8] leading-relaxed">
-              {activeProject.details}
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5F7A61] dark:text-[#8FB397]">
+                  {activeProject.category}
+                </span>
+                <h3 className="text-2xl font-bold mt-1">
+                  {activeProject.title}
+                </h3>
+              </div>
+              <button
+                onClick={() => setActiveProject(null)}
+                className="p-1.5 rounded-lg text-slate-500 hover:bg-[#F3ECE0] dark:hover:bg-[#242E29]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+              {activeProject.details || activeProject.description}
             </p>
 
-            <div className="flex flex-wrap gap-2 mt-4">
-              {activeProject.tech.map((t) => (
+            <div className="flex flex-wrap gap-2 mt-5">
+              {activeProject.tech.map((item) => (
                 <span
-                  key={t}
-                  className="text-xs px-2.5 py-1 rounded-full bg-[#EFE8D8] dark:bg-[#242E29]"
+                  key={item}
+                  className="px-3 py-1 text-xs rounded-full bg-[#E4EDE2] text-[#4C6B50] dark:bg-[#232D28] dark:text-[#A8CBB0]"
                 >
-                  {t}
+                  {item}
                 </span>
               ))}
             </div>
 
-            <div className="flex gap-3 mt-6">
-              <a
-                href={activeProject.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-1 text-center py-2 rounded-full border border-[#D4C9B0] dark:border-[#324039] text-sm font-medium hover:bg-[#EFE8D8] dark:hover:bg-[#242E29]"
-              >
-                Source Code
-              </a>
+            <div className="mt-6 flex justify-end">
               <button
                 onClick={() => setActiveProject(null)}
-                className="flex-1 py-2 rounded-full bg-[#5F7A61] text-[#FAF6EE] dark:bg-[#8FB397] dark:text-[#131715] text-sm font-semibold hover:bg-[#4E6650]"
+                className="px-5 py-2 rounded-full bg-[#5F7A61] text-[#FAF6EE] dark:bg-[#8FB397] dark:text-[#131715] text-sm font-semibold"
               >
                 Close
               </button>
