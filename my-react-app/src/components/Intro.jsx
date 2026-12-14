@@ -36,7 +36,7 @@ export default function Intro({ setCurrentPage }) {
 
       <div className="mt-10 w-full max-w-xs sm:max-w-sm aspect-[4/3] rounded-2xl overflow-hidden border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] shadow-sm">
         <img
-          src="./Img (1).jpg"
+          src="./Profile.jpg"
           alt="Featured photo"
           className="w-full h-full object-cover"
         />
