@@ -1,76 +1,90 @@
 import { useState } from "react";
 
-export default function Navbar({ darkMode, setDarkMode }) {
+export default function Navbar({
+  darkMode,
+  setDarkMode,
+  currentPage,
+  setCurrentPage,
+}) {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navLinks = [
-    { label: "Intro", href: "#intro" },
-    { label: "About", href: "#about" },
-    { label: "Projects", href: "#projects" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Contact", href: "#contact" },
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "projects", label: "Projects" },
+    { id: "contact", label: "Contact" },
   ];
 
-  return (
-    <header className="sticky top-0 z-40 bg-[#FAF6EE]/90 dark:bg-[#131715]/90 backdrop-blur border-b border-[#E5DEC9] dark:border-[#26302B]">
-      <nav className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-        <a
-          href="#intro"
-          className="text-lg font-bold tracking-tight text-[#5F7A61] dark:text-[#A8CBB0]"
-        >
-          🌿 Reyna.dev
-        </a>
+  const handleNavClick = (pageId) => {
+    setCurrentPage(pageId);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-        {/* Desktop Links */}
+  return (
+    <header className="sticky top-0 z-40 backdrop-blur-md bg-[#FAF6EE]/85 dark:bg-[#131715]/85 border-b border-[#E5DEC9] dark:border-[#242E29]">
+      <nav className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+        <button
+          onClick={() => handleNavClick("home")}
+          className="font-extrabold text-lg tracking-tight text-[#4C6B50] dark:text-[#A8CBB0]"
+        >
+          rynaki.dev
+        </button>
+
         <div className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#5C4F42] dark:text-[#C5D1C8] hover:text-[#5F7A61] dark:hover:text-[#A8CBB0] transition-colors"
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleNavClick(item.id)}
+              className={`text-sm font-medium transition-colors ${
+                currentPage === item.id
+                  ? "text-[#4C6B50] dark:text-[#A8CBB0] font-bold underline underline-offset-8"
+                  : "text-slate-600 dark:text-slate-300 hover:text-[#4C6B50] dark:hover:text-[#A8CBB0]"
+              }`}
             >
-              {link.label}
-            </a>
+              {item.label}
+            </button>
           ))}
+
           <button
-            onClick={() => setDarkMode((prev) => !prev)}
-            className="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#EFE8D8] text-[#4A3F35] dark:bg-[#1E2622] dark:text-[#E6C79C] border border-[#DFD5BC] dark:border-[#324039] hover:opacity-85 transition"
-            aria-label="Toggle theme"
+            onClick={() => setDarkMode(!darkMode)}
+            className="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] hover:bg-[#F3ECE0] dark:hover:bg-[#242E29] transition-colors"
           >
             {darkMode ? "☀️ Sunny Meadow" : "🌙 Starlit Forest"}
           </button>
         </div>
 
-        {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden">
           <button
-            onClick={() => setDarkMode((prev) => !prev)}
-            className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#EFE8D8] dark:bg-[#1E2622] dark:text-[#E6C79C] border border-[#DFD5BC] dark:border-[#324039]"
+            onClick={() => setDarkMode(!darkMode)}
+            className="px-3 py-1.5 rounded-full text-xs font-semibold border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E]"
           >
             {darkMode ? "☀️" : "🌙"}
           </button>
           <button
-            onClick={() => setMenuOpen((prev) => !prev)}
-            className="p-2 rounded-xl border border-[#DFD5BC] dark:border-[#324039] text-sm font-bold"
-            aria-label="Toggle navigation menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle Menu"
+            className="p-2 rounded-lg border border-[#D4C9B0] dark:border-[#324039]"
           >
             {menuOpen ? "✕" : "☰"}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Dropdown */}
       {menuOpen && (
-        <div className="md:hidden px-4 pb-4 pt-2 space-y-2 border-b border-[#E5DEC9] dark:border-[#26302B] bg-[#FAF6EE] dark:bg-[#131715]">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMenuOpen(false)}
-              className="block py-2 text-sm font-medium hover:text-[#5F7A61] dark:hover:text-[#A8CBB0]"
+        <div className="md:hidden px-6 py-4 flex flex-col gap-3 border-t border-[#E5DEC9] dark:border-[#242E29] bg-[#FAF6EE] dark:bg-[#131715]">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => handleNavClick(item.id)}
+              className={`text-left py-1 text-sm font-medium ${
+                currentPage === item.id
+                  ? "text-[#4C6B50] dark:text-[#A8CBB0] font-bold"
+                  : "text-slate-600 dark:text-slate-300"
+              }`}
             >
-              {link.label}
-            </a>
+              {item.label}
+            </button>
           ))}
         </div>
       )}
