@@ -40,50 +40,9 @@ export const projects = [
   },
 ];
 
-export const certificates = [
-  {
-    id: 101,
-    title: "Learning Git and GitHub",
-    issuer: "LinkedIn Learning",
-    date: "2026",
-    credentialId: "CERT-GIT-001",
-    description: "Completed hands-on training in version control, branching, pull requests, and repository workflows.",
-    credentialUrl: "#",
-  },
-  {
-    id: 102,
-    title: "Frontend Web Development Fundamentals",
-    issuer: "Course / Platform Name",
-    date: "2026",
-    credentialId: "CERT-WEB-002",
-    description: "Covered semantic HTML, modern CSS layouts, JavaScript ES6+, and responsive web design.",
-    credentialUrl: "#",
-  },
-];
-
-export const galleryItems = [
-  {
-    id: 1,
-    title: "UI/UX Wireframe & Prototype",
-    caption: "High-fidelity screen layout from USERDES coursework",
-    image: "https://placehold.co/800x500/1e293b/38bdf8?text=Replace+With+Your+Screenshot+1",
-  },
-  {
-    id: 2,
-    title: "React Component Architecture",
-    caption: "Responsive dashboard and dark mode implementation",
-    image: "https://placehold.co/800x500/0f172a/818cf8?text=Replace+With+Your+Screenshot+2",
-  },
-  {
-    id: 3,
-    title: "Certificate Showcase",
-    caption: "Verified completion badge and coursework milestone",
-    image: "https://placehold.co/800x500/1e293b/34d399?text=Replace+With+Your+Screenshot+3",
-  },
-  {
-    id: 4,
-    title: "Mobile Responsive View",
-    caption: "Tested across mobile, tablet, and desktop breakpoints",
-    image: "https://placehold.co/800x500/0f172a/f472b6?text=Replace+With+Your+Screenshot+4",
-  },
+export const galleryImages = [
+  { id: 1, image: "https://placehold.co/800x500/1e293b/38bdf8?text=Photo+1" },
+  { id: 2, image: "https://placehold.co/800x500/0f172a/818cf8?text=Photo+2" },
+  { id: 3, image: "https://placehold.co/800x500/1e293b/34d399?text=Photo+3" },
+  { id: 4, image: "https://placehold.co/800x500/0f172a/f472b6?text=Photo+4" },
 ];
