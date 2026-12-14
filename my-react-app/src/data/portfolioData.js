@@ -15,7 +15,7 @@ export const projects = [
     description: "User-centered design system and interactive wireframe prototype built for accessibility.",
     details: "Designed user personas, task flows, and high-fidelity mockups with consistent typography and color contrast.",
     tech: ["Figma", "USERDES", "Prototyping"],
-    github: "https://github.com/yourusername/userdes-project",
+    figma: "https://www.figma.com/proto/if3JSmFVeQNT2e63WWcmSa/Cristobal---Userdes-Finals?node-id=27-134&p=f&t=3Juxa3uZVpVunyWQ-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
     live: "#",
   },
   {
@@ -25,7 +25,7 @@ export const projects = [
     description: "Dynamic Single Page Application for tracking coursework, deadlines, and priority tasks.",
     details: "Engineered with React hooks, localStorage persistence, and mobile-first Tailwind CSS layout.",
     tech: ["React", "Vite", "Tailwind CSS"],
-    github: "https://github.com/yourusername/webprog-project",
+    github: "https://github.com/rynaki/IT252_WebProg/tree/main/IT252_WebProg/Activity-6",
     live: "#",
   },
   {
@@ -35,14 +35,17 @@ export const projects = [
     description: "Responsive SPA portfolio featuring persistent dark mode, category filtering, and modal previews.",
     details: "Structured into modular components inside src/components/ and deployed live on GitHub Pages.",
     tech: ["React", "Tailwind CSS", "GitHub Pages"],
-    github: "https://github.com/yourusername/IT252_WebProg_Midterms",
+    github: "https://github.com/rynaki/IT252_WebProg_Midterms",
     live: "#",
   },
 ];
 
 export const galleryImages = [
-  { id: 1, image: "https://placehold.co/800x500/1e293b/38bdf8?text=Photo+1" },
-  { id: 2, image: "https://placehold.co/800x500/0f172a/818cf8?text=Photo+2" },
-  { id: 3, image: "https://placehold.co/800x500/1e293b/34d399?text=Photo+3" },
-  { id: 4, image: "https://placehold.co/800x500/0f172a/f472b6?text=Photo+4" },
+  { id: 1, image: "./Img (1).jpg", src: "./Img (1).jpg", alt: "Gallery Photo 1" },
+  { id: 2, image: "./Img (2).jpg", src: "./Img (2).jpg", alt: "Gallery Photo 2" },
+  { id: 3, image: "./Img (3).jpg", src: "./Img (3).jpg", alt: "Gallery Photo 3" },
+  { id: 4, image: "./Img (4).jpg", src: "./Img (4).jpg", alt: "Gallery Photo 4" },
+  { id: 5, image: "./Img (5).jpg", src: "./Img (5).jpg", alt: "Gallery Photo 5" },
+  { id: 6, image: "./Img (6).jpg", src: "./Img (6).jpg", alt: "Gallery Photo 6" },
+  { id: 7, image: "./Img (7).png", src: "./Img (7).png", alt: "Gallery Photo 7" },
 ];
