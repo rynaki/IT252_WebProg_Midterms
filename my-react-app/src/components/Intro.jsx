@@ -7,7 +7,7 @@ export default function Intro() {
       <span className="px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#E4EDE2] text-[#4C6B50] dark:bg-[#1E2923] dark:text-[#A8CBB0] border border-transparent dark:border-[#2F4037]">
         ✨ Welcome to my digital garden
       </span>
-           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mt-2 tracking-tight">
+      <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mt-2 tracking-tight">
         Reyna Mae Nicole V. Cristobal
       </h1>
       <h2 className="text-xl sm:text-2xl font-medium text-slate-600 dark:text-slate-300 mt-3">
@@ -15,6 +15,7 @@ export default function Intro() {
       </h2>
       <p className="max-w-xl text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
         I play games, and I like spending time with my boyfriend and friends.
+      </p>
       <p className="max-w-xl text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
         I love my dog and cats
       </p>
