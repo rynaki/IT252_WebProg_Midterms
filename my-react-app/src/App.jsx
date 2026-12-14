@@ -23,7 +23,7 @@ export default function App() {
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen bg-[#FAF6EE] text-[#3B322C] dark:bg-[#131715] dark:text-[#EDE7DC] transition-colors duration-300">
       <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
       <main className="max-w-5xl mx-auto px-4 sm:px-6">
         <Intro />
