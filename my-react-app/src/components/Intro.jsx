@@ -11,13 +11,13 @@ export default function Intro({ setCurrentPage }) {
         Reyna Mae Nicole V. Cristobal
       </h1>
       <h2 className="text-xl sm:text-2xl font-medium text-slate-600 dark:text-slate-300 mt-3">
-        2nd Year IT Student &amp; In Asia Pacific College
+        2nd Year IT Student amp; In Asia Pacific College
       </h2>
       <p className="max-w-xl text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
-        I play games, and I like spending time with my boyfriend and friends.
+       Welcome to my personal porfolio!
       </p>
       <p className="max-w-xl text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
-        I love my dog and cats
+        I love my dog and cats, I play games, and I like spending time with my boyfriend and friends.
       </p>
       <div className="flex flex-wrap gap-4 mt-8">
         <button
