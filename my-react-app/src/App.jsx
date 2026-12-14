@@ -1,21 +1,37 @@
-function App() {
+import { useState, useEffect } from "react";
+import Navbar from "./components/Navbar";
+import Intro from "./components/Intro";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+
+export default function App() {
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.getItem("theme") === "dark";
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [darkMode]);
+
   return (
-    <div className="App">
-      <h1>Hello World!</h1>
-            <h2> Happy SoCit festtt!!!! </h2>
-            <h3> you are yu, cuz yu is special</h3>
-            <div> 
-              <h3> Reyna Mae Nicole V. Cristobal </h3>
-
-            <li> hi</li>
-            <li> How </li>
-            <li> is </li>
-            <li> every </li>
-            <li> one </li>
-            </div>
-
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
+      <main className="max-w-5xl mx-auto px-4 sm:px-6">
+        <Intro />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
     </div>
   );
 }
-
-export default App;
