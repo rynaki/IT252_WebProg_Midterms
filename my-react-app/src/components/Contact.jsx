@@ -29,22 +29,24 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="py-16 border-t border-slate-200 dark:border-slate-800"
+      className="py-16 border-t border-[#E5DEC9] dark:border-[#26302B]"
     >
-      <h2 className="text-3xl font-bold">Get In Touch</h2>
-      <p className="text-slate-600 dark:text-slate-400 mt-2">
-        Have a question or want to collaborate? Send a message below.
+      <h2 className="text-3xl font-bold text-[#2E2620] dark:text-[#F6F2EA]">
+        Get In Touch
+      </h2>
+      <p className="text-[#5C4F42] dark:text-[#B4C0B8] mt-2">
+        Have a question or want to collaborate? Leave a note below.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-8 max-w-lg space-y-4">
         {error && (
-          <p className="p-3 rounded-lg bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300 text-sm">
+          <p className="p-3 rounded-xl bg-[#F8E2DF] text-[#8C3B32] dark:bg-[#331E1C] dark:text-[#F2B8B0] text-sm">
             {error}
           </p>
         )}
         {submitted && (
-          <p className="p-3 rounded-lg bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 text-sm">
-            Thanks! Your message has been validated and sent.
+          <p className="p-3 rounded-xl bg-[#E4EDE2] text-[#3B593F] dark:bg-[#1E2E24] dark:text-[#A8CBB0] text-sm">
+            Thank you! Your message has been validated and sent.
           </p>
         )}
 
@@ -56,7 +58,7 @@ export default function Contact() {
             value={form.name}
             onChange={handleChange}
             placeholder="Your name"
-            className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] focus:outline-none focus:border-[#5F7A61] dark:focus:border-[#A8CBB0]"
           />
         </div>
 
@@ -68,7 +70,7 @@ export default function Contact() {
             value={form.email}
             onChange={handleChange}
             placeholder="you@example.com"
-            className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] focus:outline-none focus:border-[#5F7A61] dark:focus:border-[#A8CBB0]"
           />
         </div>
 
@@ -80,13 +82,13 @@ export default function Contact() {
             value={form.message}
             onChange={handleChange}
             placeholder="Write your message..."
-            className="w-full px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+            className="w-full px-4 py-2.5 rounded-xl border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] focus:outline-none focus:border-[#5F7A61] dark:focus:border-[#A8CBB0]"
           />
         </div>
 
         <button
           type="submit"
-          className="px-6 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition"
+          className="px-6 py-2.5 rounded-full bg-[#5F7A61] text-[#FAF6EE] dark:bg-[#8FB397] dark:text-[#131715] font-semibold hover:bg-[#4E6650] dark:hover:bg-[#A3C4AA] transition"
         >
           Send Message
         </button>
