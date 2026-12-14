@@ -4,10 +4,10 @@ export default function Intro() {
       id="intro"
       className="py-20 md:py-28 flex flex-col items-start justify-center"
     >
-      <span className="text-sm font-semibold tracking-wider uppercase text-blue-600 dark:text-blue-400">
-        Hello, I’m
+      <span className="px-3.5 py-1 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#E4EDE2] text-[#4C6B50] dark:bg-[#1E2923] dark:text-[#A8CBB0] border border-transparent dark:border-[#2F4037]">
+        ✨ Welcome to my digital garden
       </span>
-      <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mt-2 tracking-tight">
+           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mt-2 tracking-tight">
         Reyna Mae Nicole V. Cristobal
       </h1>
       <h2 className="text-xl sm:text-2xl font-medium text-slate-600 dark:text-slate-300 mt-3">
@@ -21,15 +21,15 @@ export default function Intro() {
       <div className="flex flex-wrap gap-4 mt-8">
         <a
           href="#projects"
-          className="px-6 py-3 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition-colors"
+          className="px-6 py-3 rounded-full bg-[#5F7A61] text-[#FAF6EE] dark:bg-[#8FB397] dark:text-[#131715] font-semibold hover:bg-[#4E6650] dark:hover:bg-[#A3C4AA] transition-colors shadow-sm"
         >
-          View Projects
+          Explore Projects
         </a>
         <a
           href="#contact"
-          className="px-6 py-3 rounded-lg border border-slate-300 dark:border-slate-700 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          className="px-6 py-3 rounded-full border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] font-medium hover:bg-[#F3ECE0] dark:hover:bg-[#242E29] transition-colors"
         >
-          Contact Me
+          Say Hello
         </a>
       </div>
     </section>
