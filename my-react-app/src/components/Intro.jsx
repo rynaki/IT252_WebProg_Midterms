@@ -11,10 +11,10 @@ export default function Intro({ setCurrentPage }) {
         Reyna Mae Nicole V. Cristobal
       </h1>
       <h2 className="text-xl sm:text-2xl font-medium text-slate-600 dark:text-slate-300 mt-3">
-        2nd Year IT Student amp; In Asia Pacific College
+        2nd Year IT Student &amp; In Asia Pacific College
       </h2>
       <p className="max-w-xl text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
-       Welcome to my personal porfolio!
+        Welcome to my personal portfolio!
       </p>
       <p className="max-w-xl text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
         I love my dog and cats, I play games, and I like spending time with my boyfriend and friends.
@@ -32,6 +32,14 @@ export default function Intro({ setCurrentPage }) {
         >
           Say Hello
         </button>
+      </div>
+
+      <div className="mt-10 w-full max-w-xs sm:max-w-sm aspect-[4/3] rounded-2xl overflow-hidden border border-[#D4C9B0] dark:border-[#324039] bg-[#FFFDF9] dark:bg-[#1B221E] shadow-sm">
+        <img
+          src="./Img (1).jpg"
+          alt="Featured photo"
+          className="w-full h-full object-cover"
+        />
       </div>
     </section>
   );
