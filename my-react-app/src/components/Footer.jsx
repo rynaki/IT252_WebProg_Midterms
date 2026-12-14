@@ -8,7 +8,7 @@ export default function Footer() {
         </p>
         <div className="flex gap-6">
           <a
-            href="https://github.com/reynacristobal"
+            href="https://github.com/rynaki"
             target="_blank"
             rel="noreferrer"
             className="hover:text-[#5F7A61] dark:hover:text-[#A8CBB0]"
@@ -16,7 +16,7 @@ export default function Footer() {
             GitHub
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/reyna-cristobal-8b2197378/"
             target="_blank"
             rel="noreferrer"
             className="hover:text-[#5F7A61] dark:hover:text-[#A8CBB0]"
