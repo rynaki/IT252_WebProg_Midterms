@@ -11,6 +11,8 @@ export default function App() {
     return localStorage.getItem("theme") === "dark";
   });
 
+  const [currentPage, setCurrentPage] = useState("home");
+
   useEffect(() => {
     const root = document.documentElement;
     if (darkMode) {
@@ -23,14 +25,21 @@ export default function App() {
   }, [darkMode]);
 
   return (
-    <div className="min-h-screen bg-[#FAF6EE] text-[#3B322C] dark:bg-[#131715] dark:text-[#EDE7DC] transition-colors duration-300">
-      <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
-      <main className="max-w-5xl mx-auto px-4 sm:px-6">
-        <Intro />
-        <About />
-        <Projects />
-        <Contact />
+    <div className="min-h-screen flex flex-col bg-[#FAF6EE] text-[#2B332C] dark:bg-[#131715] dark:text-[#E5ECE6] transition-colors duration-300">
+      <Navbar
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        currentPage={currentPage}
+        setCurrentPage={setCurrentPage}
+      />
+
+      <main className="flex-1 max-w-5xl w-full mx-auto px-6">
+        {currentPage === "home" && <Intro setCurrentPage={setCurrentPage} />}
+        {currentPage === "about" && <About />}
+        {currentPage === "projects" && <Projects />}
+        {currentPage === "contact" && <Contact />}
       </main>
+
       <Footer />
     </div>
   );
